@@ -245,7 +245,9 @@ def build_dataset(name, matrix_dir, metadata=None, sample_col="patientID", cellt
                  in matrix_dir, with the same prefix. Cells are matched on the exact
                  barcode text, e.g. AAACCTGAGAAACCAT-3; the barcodes are expected in `barcode_col`
                  (default: the first column, which is where R's write.csv puts the row names)
-    sample_col, celltype_col, disease_col   the three metadata columns the pipeline needs
+    sample_col, celltype_col, disease_col   the three metadata columns the pipeline needs. celltype_col may be
+                 None (or "none") when the cells have no labels, or are all one cell type: every cell is then
+                 labelled "all". Nothing downstream needs more than one label
     min_genes, max_mt   QC is OFF by default (0 and 100): the data are taken as already filtered
 
     Cells with no metadata row, or with one of the three labels missing, are left out and counted.
@@ -268,6 +270,9 @@ def build_dataset(name, matrix_dir, metadata=None, sample_col="patientID", cellt
         raise ValueError(f"barcodes.tsv has {int(bc.duplicated().sum()):,} repeated barcodes, e.g. {bc[bc.duplicated()].iloc[0]}")
     m = pd.read_csv(metadata, sep="\t" if re.search(r"\.(tsv|txt)(\.gz)?$", metadata) else ",", dtype=str)
     bcol = barcode_col or m.columns[0]
+    if celltype_col is None or str(celltype_col).lower() in ("", "none"):
+        celltype_col = "cell_type (none given)"
+        m[celltype_col] = "all"
     absent = [c for c in (bcol, sample_col, celltype_col, disease_col) if c not in m.columns]
     if absent:
         raise ValueError(f"metadata has no column {absent}. Its columns are: {list(m.columns)}")

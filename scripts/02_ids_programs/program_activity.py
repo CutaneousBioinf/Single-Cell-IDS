@@ -24,6 +24,14 @@ Writes into the run folder (or --out):
                              i.e. the same program found in more than one condition. Run-folder mode only.
   activity_by_donor.csv.gz   dataset, program_id, disease, cell_type, donor: n_cells, mean_score, prop_expressing
   activity_by_celltype.csv   the same pooled over donors, plus n_donors
+With --per-cell (for finding subtypes inside a cell type that has no finer labels):
+  cell_scores.csv.gz         one row per cell: its score for every distinct program, and `top_program`
+  program_subtypes.csv       cells and donors per disease and top_program
+  top_program is the program a cell stands out in most. Raw scores are not comparable between programs (a program
+  of highly expressed genes scores high in every cell), so each program's scores are first put on a common scale
+  (minus the mean over the cells written, divided by their standard deviation). A cell gets the program with the
+  highest such value if it is above --label-z, otherwise "none". Programs flagged `technical` are left out.
+  A run made with --celltypes writes these for those cell types only.
 
 Checkpointed per sample; with --budget SECONDS it stops early and the same command continues it.
 """
@@ -33,6 +41,22 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from sc_ids import units                                                     # noqa: E402
 
 JACCARD = 0.5
+# Gene sets that follow sample handling, RNA leaking from other cells or donor sex, not the biology of the cell.
+# A program is flagged when at least half of its genes are in one of them. Flagged programs are still scored.
+TECHNICAL = {
+    "sex-linked": lambda g: g in {"XIST", "RPS4Y1", "DDX3Y", "EIF1AY", "UTY", "KDM5D", "USP9Y", "ZFY", "TXLNGY"},
+    "mitochondrial": lambda g: g.startswith(("MT-", "MTRNR")),
+    "ribosomal": lambda g: g.startswith(("RPL", "RPS")),
+    "haemoglobin": lambda g: g in {"HBA1", "HBA2", "HBB", "HBD", "HBM", "ALAS2"},
+    "platelet": lambda g: g in {"PF4", "PPBP", "NRGN", "SDPR", "CAVIN2", "TUBB1", "GNG11", "CLU", "GP9", "RGS18"},
+}
+
+
+def technical(genes):
+    g = [x.strip() for x in genes.split(",")]
+    share = {k: sum(map(f, g)) / len(g) for k, f in TECHNICAL.items()}
+    k = max(share, key=share.get)
+    return k if share[k] >= 0.5 else ""
 
 
 def detections(run):
@@ -71,6 +95,7 @@ def detections(run):
     order = {g: k for k, g in enumerate(pd.unique(grp), 1)}
     t.insert(1, "distinct_program", ["D%02d" % order[g] for g in grp])
     t.insert(2, "found_in", t.groupby("distinct_program").stratum.transform(lambda s: ", ".join(sorted(set(s)))))
+    t.insert(3, "technical", t.genes.map(technical))
     return t
 
 
@@ -86,6 +111,9 @@ def main():
     ap.add_argument("--cutoff", type=float, default=0.0, help="a cell expresses a program when its score is above this")
     ap.add_argument("--lanes", default="october", choices=["october", "all"], help="blood only: nine October lanes or all 28")
     ap.add_argument("--budget", type=float, default=None)
+    ap.add_argument("--per-cell", action="store_true", help="also write every cell's scores and its highest-scoring program")
+    ap.add_argument("--label-z", type=float, default=1.0,
+                    help="with --per-cell: a cell gets a top program only if its standardised score for it is above this")
     a = ap.parse_args()
     t0 = time.time()
     out = a.out or a.run
@@ -96,6 +124,7 @@ def main():
         if "program_id" not in det.columns:                   # e.g. distinct_programs.csv, whose first column is program_no
             det = det.rename(columns={det.columns[0]: "program_id"})
         det["program_id"] = det.program_id.astype(str)
+        det["technical"] = det.genes.map(technical)
         os.makedirs(out, exist_ok=True)
     else:
         det = detections(a.run)                               # stops with a message if the run folder is not ready
@@ -113,7 +142,13 @@ def main():
     if not names:
         ap.error("--datasets is needed (the run folder has no run_config.json)")
 
-    parts = []
+    # per-cell output: one column per distinct program (the highest score among its detections)
+    col_of = dict(zip(det.program_id, det.program_id))
+    if "distinct_program" in det.columns:
+        first = det.sort_values("median_ids", ascending=False).drop_duplicates("distinct_program").set_index("distinct_program").program
+        col_of = {r.program_id: f"{r.distinct_program}_{first[r.distinct_program].split('_', 1)[-1]}" for r in det.itertuples()}
+    only = [t.strip() for t in cfg["celltypes"].split(",")] if cfg.get("celltypes") else None
+    cells, parts = [], []
     for ds in names:
         us = units.stage_units(ds, "all" if a.lanes == "all" else None)
         key = hashlib.md5(json.dumps([ds, us, sorted(progs.items()), a.cutoff]).encode()).hexdigest()[:10]
@@ -124,12 +159,17 @@ def main():
               f"({time.time()-t0:.0f}s)", flush=True)
         for u in us:
             f = os.path.join(tmp, f"{u}.pkl")
-            if not os.path.exists(f):
+            if a.per_cell or not os.path.exists(f):
                 if a.budget is not None and time.time() - t0 > a.budget:
                     print("[budget] stopping; run the same command again to continue"); return
                 ad_ = units.read_unit(ds, u)
                 S, ids = units.score_matrix(units.lognorm(ad_.X), ctrl)
                 o = ad_.obs
+                if a.per_cell:
+                    pc = pd.DataFrame(S, columns=[col_of[i] for i in ids]).T.groupby(level=0, sort=False).max().T.round(3)
+                    pc.insert(0, "cell_type", o["subtype"].astype(str).values); pc.insert(0, "disease", o["disease_fine"].astype(str).values)
+                    pc.insert(0, "donor", o["donor"].astype(str).values); pc.insert(0, "cell", ad_.obs_names.values); pc.insert(0, "dataset", ds)
+                    cells.append(pc[pc.cell_type.isin(only)] if only else pc)
                 code, grp = pd.factorize(pd.MultiIndex.from_arrays(
                     [o["disease_fine"].astype(str), o["subtype"].astype(str), o["donor"].astype(str)]))
                 M = sp.csr_matrix((np.ones(len(code)), (code, np.arange(len(code)))), shape=(len(grp), len(code)))
@@ -150,6 +190,17 @@ def main():
         T["mean_score"] = T.pop("sum") / T.n_cells
         T["prop_expressing"] = T.pop("pos") / T.n_cells
         T["n_cells"] = T.n_cells.astype(int)
+    if a.per_cell:
+        P = pd.concat(cells, ignore_index=True); prog_cols = list(P.columns[5:])
+        tech = set(det.assign(c=det.program_id.map(col_of)).loc[lambda d: d.technical != "", "c"]) if "technical" in det.columns else set()
+        use = [c for c in prog_cols if c not in tech]
+        Z = (P[use] - P[use].mean()) / P[use].std().replace(0, np.nan)
+        P["top_program"] = np.where(Z.max(axis=1) > a.label_z, Z.idxmax(axis=1), "none")
+        P.to_csv(os.path.join(out, "cell_scores.csv.gz"), index=False, compression="gzip")
+        g = P.groupby(["dataset", "disease", "top_program"]).agg(cells=("cell", "size"), donors=("donor", "nunique")).reset_index()
+        g["cells_per_100"] = (100 * g.cells / g.groupby(["dataset", "disease"]).cells.transform("sum")).round(1)
+        g.to_csv(os.path.join(out, "program_subtypes.csv"), index=False)
+        print(f"per cell: {len(P):,} cells x {len(prog_cols)} distinct programs -> cell_scores.csv.gz, program_subtypes.csv", flush=True)
     D.to_csv(os.path.join(out, "activity_by_donor.csv.gz"), index=False, compression="gzip")
     C.to_csv(os.path.join(out, "activity_by_celltype.csv"), index=False)
     print(f"done ({time.time()-t0:.0f}s): {out}\n  activity_by_celltype.csv  {len(C):,} rows\n  activity_by_donor.csv.gz  {len(D):,} rows")

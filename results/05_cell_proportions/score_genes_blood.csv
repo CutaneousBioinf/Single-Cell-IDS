@@ -1,0 +1,17 @@
+gene_sets,comparison,design,donors_a,donors_b,tests,adjusted_p_below_0_05,and_difference_at_least_0_2,per_100_tests,differences_at_least_0_2_any_p,largest_abs_difference
+57 programs,"Healthy vs psoriasis, runs 02-05",shared lanes,20,17,228,0,0,0.0,1,0.204
+57 programs,"Psoriasis vs PsA, runs 06-07",shared lanes,7,17,228,0,0,0.0,0,0.171
+57 programs,"Healthy vs PsA, run 01","same run, different lanes",9,9,228,4,0,0.0,0,0.183
+57 programs,"Healthy vs PsA, all 28 lanes","pooled, mostly different runs",29,28,228,35,1,0.4,4,0.367
+57 programs,"Healthy vs psoriasis, all 28 lanes","pooled, partly different runs",29,24,228,10,0,0.0,1,0.236
+57 programs,Healthy: run 01 vs runs 02-05,runs only,9,20,228,102,15,6.6,18,0.617
+57 programs,PsA: run 01 vs runs 06-07,runs only,9,17,228,91,4,1.8,5,0.294
+57 programs,Psoriasis: runs 02-05 vs runs 06-07,runs only,17,7,228,34,3,1.3,7,0.466
+285 random gene sets,"Healthy vs psoriasis, runs 02-05",shared lanes,20,17,1140,0,0,0.0,0,0.11
+285 random gene sets,"Psoriasis vs PsA, runs 06-07",shared lanes,7,17,1140,0,0,0.0,0,0.066
+285 random gene sets,"Healthy vs PsA, run 01","same run, different lanes",9,9,1140,43,0,0.0,0,0.122
+285 random gene sets,"Healthy vs PsA, all 28 lanes","pooled, mostly different runs",29,28,1140,242,0,0.0,0,0.151
+285 random gene sets,"Healthy vs psoriasis, all 28 lanes","pooled, partly different runs",29,24,1140,100,0,0.0,0,0.102
+285 random gene sets,Healthy: run 01 vs runs 02-05,runs only,9,20,1140,355,1,0.1,1,0.208
+285 random gene sets,PsA: run 01 vs runs 06-07,runs only,9,17,1140,447,1,0.1,1,0.21
+285 random gene sets,Psoriasis: runs 02-05 vs runs 06-07,runs only,17,7,1140,55,0,0.0,0,0.138

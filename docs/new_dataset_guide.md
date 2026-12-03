@@ -91,6 +91,30 @@ expression. "Expressing" means a score above 0; change it with `--cutoff`.
 
 What every column in these files means, and how to read them: [`output_reference.md`](output_reference.md).
 
+## One cell type at a time, and subtypes from programs
+
+A whole-tissue run is dominated by the largest cell type and by differences between cell types. Programs inside
+one cell type (cell states, disease responses) are found more easily by running on that cell type alone:
+
+```bash
+python scripts/02_ids_programs/ids_programs_disease.py --datasets psd_ra --celltypes "T Cells" \
+    --out results/02_ids_programs/psd_ra_Tcells --min-ids 0.4
+python scripts/02_ids_programs/program_activity.py --run results/02_ids_programs/psd_ra_Tcells --per-cell
+```
+
+- **Build once.** Step 1 is not repeated: `--celltypes` picks the cells from the dataset that is already built.
+- **No finer labels are needed.** The cell-type column is only used to pick cells, to keep rare types when 4,000
+  cells are drawn, and to group the activity tables. With one cell type it does nothing, and nothing breaks.
+  If the data have no cell-type column at all, build with `--celltype-col none`.
+- **`--per-cell` gives every cell a program-based label.** It writes each cell's scores and `top_program`, the
+  program the cell stands out in most. That column can be used as a subtype where no finer labels exist.
+- **Choose the threshold again for each run.** IDS values are lower inside one cell type, so the whole-tissue
+  threshold is usually too high. Run once without `--min-ids`, read the spread, then add `--reuse --min-ids`.
+- **Do not split too far.** A group needs enough cells and enough variety inside it. In our blood data, T cells
+  as one group gave 14 programs, several of which mark known subtypes (cytotoxic, gamma-delta, CD8). Single T-cell
+  subtypes gave 66 further gene groups, none of which was found in a second disease group. Trust a program from a
+  small group only if it is found in more than one disease group.
+
 ## Optional
 
 Programs inside one group of cell types (the equivalent of the T+NK, myeloid and keratinocyte runs), using the

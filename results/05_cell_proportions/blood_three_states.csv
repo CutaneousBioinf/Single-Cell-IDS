@@ -1,0 +1,97 @@
+cell_type,measure,gap,median_abs_difference,programs_compared,largest_abs_difference,program_of_largest,programs_with_difference_at_least_min,min_difference
+B,mean_score,Healthy vs psoriasis (runs 02-05),0.006,57,0.0478,GP03,0,0.2
+B,mean_score,Psoriasis vs PsA (runs 06-07),0.0024,57,0.0903,GP04,0,0.2
+B,mean_score,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0126,57,0.2004,GP10,1,0.2
+B,share_0,Healthy vs psoriasis (runs 02-05),0.0044,57,0.0869,GP03,0,0.1
+B,share_0,Psoriasis vs PsA (runs 06-07),0.0044,57,0.0617,GP04,0,0.1
+B,share_0,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0052,57,0.2175,GP09,4,0.1
+B,share_0.1,Healthy vs psoriasis (runs 02-05),0.0031,57,0.0893,GP03,0,0.1
+B,share_0.1,Psoriasis vs PsA (runs 06-07),0.0033,57,0.0383,GP07,0,0.1
+B,share_0.1,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0046,57,0.238,GP09,2,0.1
+B,share_0.2,Healthy vs psoriasis (runs 02-05),0.0025,57,0.0792,GP03,0,0.1
+B,share_0.2,Psoriasis vs PsA (runs 06-07),0.0021,57,0.0938,GP07,0,0.1
+B,share_0.2,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0034,57,0.2262,GP09,3,0.1
+B,share_0.3,Healthy vs psoriasis (runs 02-05),0.0011,57,0.0735,GP07,0,0.1
+B,share_0.3,Psoriasis vs PsA (runs 06-07),0.0014,57,0.11,GP07,1,0.1
+B,share_0.3,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0029,57,0.1977,GP10,3,0.1
+B,share_0.4,Healthy vs psoriasis (runs 02-05),0.0018,57,0.0477,GP10,0,0.1
+B,share_0.4,Psoriasis vs PsA (runs 06-07),0.0009,57,0.0378,GP09,0,0.1
+B,share_0.4,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0022,57,0.1988,GP10,3,0.1
+B,share_0.5,Healthy vs psoriasis (runs 02-05),0.0009,57,0.0421,GP25,0,0.1
+B,share_0.5,Psoriasis vs PsA (runs 06-07),0.0004,57,0.0377,GP01,0,0.1
+B,share_0.5,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0013,57,0.1881,GP10,1,0.1
+B,level,Healthy vs psoriasis (runs 02-05),0.0092,22,0.0472,GP32,0,0.2
+B,level,Psoriasis vs PsA (runs 06-07),0.0111,20,0.0789,GP16,0,0.2
+B,level,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0196,20,0.1297,GP10,0,0.2
+Myeloid,mean_score,Healthy vs psoriasis (runs 02-05),0.0086,57,0.1109,GP13,0,0.2
+Myeloid,mean_score,Psoriasis vs PsA (runs 06-07),0.005,57,0.1013,GP13,0,0.2
+Myeloid,mean_score,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0334,57,0.2946,GP13,1,0.2
+Myeloid,share_0,Healthy vs psoriasis (runs 02-05),0.0034,57,0.0478,GP13,0,0.1
+Myeloid,share_0,Psoriasis vs PsA (runs 06-07),0.0024,57,0.0835,GP52,0,0.1
+Myeloid,share_0,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0034,57,0.1798,GP13,7,0.1
+Myeloid,share_0.1,Healthy vs psoriasis (runs 02-05),0.0022,57,0.0545,GP52,0,0.1
+Myeloid,share_0.1,Psoriasis vs PsA (runs 06-07),0.0014,57,0.1141,GP52,1,0.1
+Myeloid,share_0.1,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0028,57,0.176,GP52,5,0.1
+Myeloid,share_0.2,Healthy vs psoriasis (runs 02-05),0.0019,57,0.0488,GP46,0,0.1
+Myeloid,share_0.2,Psoriasis vs PsA (runs 06-07),0.0015,57,0.0861,GP52,0,0.1
+Myeloid,share_0.2,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0027,57,0.1824,GP19,3,0.1
+Myeloid,share_0.3,Healthy vs psoriasis (runs 02-05),0.0019,57,0.056,GP13,0,0.1
+Myeloid,share_0.3,Psoriasis vs PsA (runs 06-07),0.0015,57,0.0664,GP52,0,0.1
+Myeloid,share_0.3,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0013,57,0.2504,GP19,5,0.1
+Myeloid,share_0.4,Healthy vs psoriasis (runs 02-05),0.0012,57,0.0669,GP15,0,0.1
+Myeloid,share_0.4,Psoriasis vs PsA (runs 06-07),0.0009,57,0.0676,GP07,0,0.1
+Myeloid,share_0.4,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.001,57,0.2142,GP15,4,0.1
+Myeloid,share_0.5,Healthy vs psoriasis (runs 02-05),0.001,57,0.0613,GP20,0,0.1
+Myeloid,share_0.5,Psoriasis vs PsA (runs 06-07),0.0014,57,0.0656,GP35,0,0.1
+Myeloid,share_0.5,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0011,57,0.1456,GP10,3,0.1
+Myeloid,level,Healthy vs psoriasis (runs 02-05),0.0096,35,0.0916,GP16,0,0.2
+Myeloid,level,Psoriasis vs PsA (runs 06-07),0.0128,32,0.0646,GP16,0,0.2
+Myeloid,level,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0334,32,0.1575,GP03,0,0.2
+NK,mean_score,Healthy vs psoriasis (runs 02-05),0.0089,57,0.1858,GP10,0,0.2
+NK,mean_score,Psoriasis vs PsA (runs 06-07),0.0098,57,0.0886,GP19,0,0.2
+NK,mean_score,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0163,57,0.2759,GP10,1,0.2
+NK,share_0,Healthy vs psoriasis (runs 02-05),0.0048,57,0.0869,GP12,0,0.1
+NK,share_0,Psoriasis vs PsA (runs 06-07),0.0065,57,0.1374,GP12,1,0.1
+NK,share_0,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.008,57,0.1645,GP10,4,0.1
+NK,share_0.1,Healthy vs psoriasis (runs 02-05),0.0034,57,0.0923,GP10,0,0.1
+NK,share_0.1,Psoriasis vs PsA (runs 06-07),0.0044,57,0.1129,GP12,1,0.1
+NK,share_0.1,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0058,57,0.1951,GP10,3,0.1
+NK,share_0.2,Healthy vs psoriasis (runs 02-05),0.0038,57,0.107,GP10,1,0.1
+NK,share_0.2,Psoriasis vs PsA (runs 06-07),0.0042,57,0.0745,GP11,0,0.1
+NK,share_0.2,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0045,57,0.2423,GP10,2,0.1
+NK,share_0.3,Healthy vs psoriasis (runs 02-05),0.0026,57,0.1336,GP10,2,0.1
+NK,share_0.3,Psoriasis vs PsA (runs 06-07),0.0028,57,0.0863,GP07,0,0.1
+NK,share_0.3,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0059,57,0.2437,GP10,3,0.1
+NK,share_0.4,Healthy vs psoriasis (runs 02-05),0.0021,57,0.1417,GP10,2,0.1
+NK,share_0.4,Psoriasis vs PsA (runs 06-07),0.0022,57,0.0723,GP14,0,0.1
+NK,share_0.4,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0019,57,0.2438,GP10,5,0.1
+NK,share_0.5,Healthy vs psoriasis (runs 02-05),0.0016,57,0.1323,GP10,1,0.1
+NK,share_0.5,Psoriasis vs PsA (runs 06-07),0.0013,57,0.0718,GP02,0,0.1
+NK,share_0.5,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0017,57,0.2383,GP10,4,0.1
+NK,level,Healthy vs psoriasis (runs 02-05),0.0135,35,0.1234,GP10,0,0.2
+NK,level,Psoriasis vs PsA (runs 06-07),0.0194,30,0.0937,GP24,0,0.2
+NK,level,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0449,30,0.1775,GP05,0,0.2
+T,mean_score,Healthy vs psoriasis (runs 02-05),0.0054,57,0.2042,GP26,1,0.2
+T,mean_score,Psoriasis vs PsA (runs 06-07),0.0044,57,0.1705,GP26,0,0.2
+T,mean_score,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0214,57,0.4655,GP29,4,0.2
+T,share_0,Healthy vs psoriasis (runs 02-05),0.0086,57,0.0858,GP12,0,0.1
+T,share_0,Psoriasis vs PsA (runs 06-07),0.0065,57,0.0905,GP12,0,0.1
+T,share_0,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0284,57,0.1928,GP22,12,0.1
+T,share_0.1,Healthy vs psoriasis (runs 02-05),0.0065,57,0.0781,GP12,0,0.1
+T,share_0.1,Psoriasis vs PsA (runs 06-07),0.0079,57,0.0718,GP12,0,0.1
+T,share_0.1,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0329,57,0.1925,GP09,10,0.1
+T,share_0.2,Healthy vs psoriasis (runs 02-05),0.0038,57,0.0817,GP19,0,0.1
+T,share_0.2,Psoriasis vs PsA (runs 06-07),0.0044,57,0.0627,GP14,0,0.1
+T,share_0.2,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0207,57,0.1931,GP10,13,0.1
+T,share_0.3,Healthy vs psoriasis (runs 02-05),0.0034,57,0.0942,GP19,0,0.1
+T,share_0.3,Psoriasis vs PsA (runs 06-07),0.0024,57,0.0737,GP34,0,0.1
+T,share_0.3,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0086,57,0.2037,GP10,10,0.1
+T,share_0.4,Healthy vs psoriasis (runs 02-05),0.0017,57,0.1,GP19,0,0.1
+T,share_0.4,Psoriasis vs PsA (runs 06-07),0.0019,57,0.0706,GP34,0,0.1
+T,share_0.4,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0042,57,0.2137,GP10,11,0.1
+T,share_0.5,Healthy vs psoriasis (runs 02-05),0.0007,57,0.0984,GP19,0,0.1
+T,share_0.5,Psoriasis vs PsA (runs 06-07),0.0006,57,0.0717,GP34,0,0.1
+T,share_0.5,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0018,57,0.2203,GP10,11,0.1
+T,level,Healthy vs psoriasis (runs 02-05),0.0091,41,0.2334,GP26,1,0.2
+T,level,Psoriasis vs PsA (runs 06-07),0.0106,37,0.0783,GP16,0,0.2
+T,level,Psoriasis runs 02-05 vs psoriasis runs 06-07 (runs only),0.0258,37,0.2076,GP29,1,0.2

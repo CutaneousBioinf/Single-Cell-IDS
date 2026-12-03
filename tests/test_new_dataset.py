@@ -84,6 +84,8 @@ def main():
         units.build_dataset("toy_missing", pre); raise SystemExit("should have failed")      # no prefix given, so nothing is found
     except FileNotFoundError as e:
         assert "metadata.csv" in str(e), e
+    cn = units.build_dataset("toy_no_celltypes", src, celltype_col="none")       # no cell-type labels: every cell is "all"
+    assert set(cn.subtype) == {"all"} and len(cn) == len(c)
     # results in a folder the user chooses
     mine = os.path.join(tmp, "my results")
     runs = units.use_results_dir(mine)

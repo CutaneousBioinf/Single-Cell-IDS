@@ -82,6 +82,7 @@ One row is one **detection**: one program found in one disease group.
 | `program_id` | `stratum`, a vertical bar, then `program` (for example `mydata_RA\|P01_C1QA`). Unique per row. It is the key used in the activity tables. |
 | `distinct_program` | Detections with the same label are treated as the same program. Two detections are joined when they share at least half of their genes: shared genes divided by all genes in either list (Jaccard) at least 0.5. Joining is chained: if A joins B and B joins C, all three get one label. |
 | `found_in` | The disease groups in which that distinct program was found. |
+| `technical` | Empty, or the name of a technical gene set that makes up at least half of the program: mitochondrial, ribosomal, haemoglobin, platelet, sex-linked. These follow sample handling, leaked RNA or donor sex. Flagged programs are still scored. |
 | other columns | As in `programs_<dataset>_<disease>.csv`. |
 
 Cautions:
@@ -137,6 +138,22 @@ Cautions:
 
 Same columns as `activity_by_celltype.csv` without `n_donors`, plus `donor`: one row per program, disease
 group, cell type and patient. `n_cells`, `mean_score` and `prop_expressing` are for that patient's cells only.
+
+## `cell_scores.csv.gz` and `program_subtypes.csv` (step 3 with `--per-cell`)
+
+For finding subtypes inside a cell type that has no finer labels.
+
+| Column of `cell_scores.csv.gz` | Meaning |
+|---|---|
+| `dataset`, `cell`, `donor`, `disease`, `cell_type` | The cell (its barcode) and its labels. |
+| one column per distinct program | The cell's score, named by the distinct program and one of its genes (`D04_GNLY`). When a program was found in several disease groups, the highest of their scores. |
+| `top_program` | The program the cell stands out in most, or `none`. Each program's scores are first put on a common scale (minus the mean over these cells, divided by their standard deviation), because raw scores are not comparable between programs. A cell gets the program with the highest value if it is above `--label-z` (default 1). Technical programs are left out. |
+
+`program_subtypes.csv` counts cells and donors per disease group and `top_program`, with cells per 100.
+A run made with `--celltypes` writes both files for those cell types only.
+
+Cautions: programs are not exclusive, so a cell can express several; `top_program` keeps one. For "which cells
+express program X", threshold the program's own column instead.
 
 ## Smaller files
 

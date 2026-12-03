@@ -148,7 +148,8 @@ def main():
     g.add_argument("--results-dir", default=None, help="where to write: the dataset goes to <results-dir>/00_units. "
                                                        "Default: the repo's results/ folder")
     g.add_argument("--sample-col", default="patientID")
-    g.add_argument("--celltype-col", default="simplified_subtype")
+    g.add_argument("--celltype-col", default="simplified_subtype",
+                   help="metadata column with the cell type. Give 'none' if there are no labels, or only one cell type")
     g.add_argument("--disease-col", default="disease")
     g.add_argument("--barcode-col", default=None, help="metadata column holding the barcodes (default: the first column)")
     g.add_argument("--min-genes", type=int, default=0, help="QC is off unless set")
